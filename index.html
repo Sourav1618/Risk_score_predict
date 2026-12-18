@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supplier Risk Score</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Supplier Risk Score</h1>
+  <p>Choose one option below.</p>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tab active" data-target="single">One year: risk score</button>
+    <button class="tab" data-target="multi">Multiple years: risk category</button>
+  </div>
+
+  <!-- Option 1: one year -->
+  <section id="single" class="panel active">
+    <h2>Risk score (one year)</h2>
+    <p class="hint">Score from 0 (no risk) to 100 (highest risk).</p>
+    <div class="grid">
+      <label>Number of quality notifications<input type="number" min="0" step="any" id="s_notifications"></label>
+      <label>Number of deliveries<input type="number" min="0" step="any" id="s_deliveries"></label>
+      <label>Claimed quantity<input type="number" min="0" step="any" id="s_claimed"></label>
+      <label>Delivered quantity<input type="number" min="0" step="any" id="s_delivered"></label>
+      <label>Defect valuation<input type="number" min="0" step="any" id="s_valuation"></label>
+      <label>Rework time (min)<input type="number" min="0" step="any" id="s_rework"></label>
+    </div>
+    <div class="actions">
+      <button class="primary" id="s_go">Calculate risk score</button>
+      <button class="ghost" id="s_example">Fill example</button>
+    </div>
+    <div id="s_error" class="error" hidden></div>
+    <div id="s_result" hidden></div>
+  </section>
+
+  <!-- Option 2: multiple years -->
+  <section id="multi" class="panel">
+    <h2>Risk category (multiple years)</h2>
+    <p class="hint">Enter 2 or more years of the same product.</p>
+    <div class="table-wrap">
+      <table id="m_table">
+        <thead>
+          <tr><th>Year</th><th>Notifications</th><th>Deliveries</th><th>Claimed qty</th><th>Delivered qty</th><th>Defect valuation</th><th>Rework (min)</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button class="ghost" id="m_add">+ Add year</button>
+      <button class="primary" id="m_go">Predict risk category</button>
+      <button class="ghost" id="m_example">Fill example</button>
+    </div>
+    <div id="m_error" class="error" hidden></div>
+    <div id="m_result" hidden></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
